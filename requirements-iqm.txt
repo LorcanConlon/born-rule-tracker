@@ -1,0 +1,4 @@
+iqm-client[qiskit]>=37
+qiskit-aer
+numpy
+matplotlib

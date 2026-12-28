@@ -1,0 +1,17 @@
+# Python environments and caches
+.venv*/
+__pycache__/
+# Working folders: state, pending jobs and logs of this machine. The public copy of the results is results/.
+/data/
+/data_iqm/
+/data_quandela/
+/data_compare/
+/data*_selftest/
+/data_selftest/
+# Local outputs
+/kappa_all.png
+/kappa_pairs.png
+/kappa_runs_*.jsonl
+/site/
+.DS_Store
+.claude/

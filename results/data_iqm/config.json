@@ -1,0 +1,16 @@
+{
+ "enabled": true,
+ "server_url": "https://resonance.iqm.tech/",
+ "quantum_computer": "garnet",
+ "token_file": "~/.config/kappa_tracker/iqm_token",
+ "interval_days": 7,
+ "shots_per_circuit": 1200,
+ "rounds": 3,
+ "spacing": 1,
+ "max_copies": null,
+ "use_metrics": true,
+ "plot_effect": [
+  "++",
+  "+-"
+ ]
+}

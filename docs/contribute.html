@@ -1,0 +1,91 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contribute runs</title><style>
+:root{--bg:#fcfcfb;--panel:#f4f3f0;--ink:#0b0b0b;--ink2:#52514e;--ink3:#8a8985;--grid:#e6e5e1;--link:#1f6fd0;--ibm:#257de0;--iqm:#f47230;--quandela:#00b894}
+@media (prefers-color-scheme:dark){:root{--bg:#141413;--panel:#1e1e1c;--ink:#f3f2ee;--ink2:#b9b8b3;--ink3:#84837f;--grid:#33322f;--link:#6aa9f4;--ibm:#4d97ea;--iqm:#f58a52;--quandela:#2fcfa9}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:920px;margin:0 auto;padding:28px 20px 72px}
+nav{display:flex;gap:20px;align-items:baseline;border-bottom:1px solid var(--grid);padding-bottom:12px;margin-bottom:28px;flex-wrap:wrap}
+nav .brand{font-weight:650;margin-right:auto}
+nav a{color:var(--ink2);text-decoration:none}nav a.on{color:var(--ink);font-weight:600}
+a{color:var(--link)}
+h1{font-size:30px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+h2{font-size:21px;margin:44px 0 6px}
+h3{font-size:16px;margin:26px 0 4px}
+p{margin:8px 0 12px}.lede{font-size:18px;color:var(--ink2);max-width:720px}
+.note{color:var(--ink2);font-size:14.5px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:26px 0 8px}
+.tile{background:var(--panel);border-radius:10px;padding:14px 16px}
+.tile .lab{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:7px}
+.tile .val{font-size:21px;white-space:nowrap;font-weight:650;margin:3px 0 1px;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tile .sub{font-size:13px;color:var(--ink2)}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.controls{display:flex;gap:18px;flex-wrap:wrap;margin:10px 0 2px;align-items:center}
+.seg{display:inline-flex;background:var(--panel);border-radius:8px;padding:3px}
+.seg button{border:0;background:none;color:var(--ink2);font:inherit;font-size:14px;padding:5px 12px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--grid)}
+.seg button:focus-visible{outline:2px solid var(--link);outline-offset:1px}
+.chart{position:relative;margin:6px 0 4px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--ink2)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:7px 10px;border-radius:7px;max-width:270px;opacity:0;transition:opacity .08s;z-index:2}
+.tip b{font-weight:650}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px;color:var(--ink2);margin:2px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{flex:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 12px 7px 0;border-bottom:1px solid var(--grid);white-space:nowrap}
+table.wrap th,table.wrap td{white-space:normal;vertical-align:top}
+th{color:var(--ink2);font-weight:600;font-size:13px}td.num,th.num{text-align:right}
+ol.steps{padding-left:22px}ol.steps>li{margin:0 0 20px;padding-left:4px}
+pre{background:var(--panel);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0}
+code{font:13.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--panel);padding:1px 5px;border-radius:4px}
+pre code{background:none;padding:0}
+.callout{background:var(--panel);border-radius:10px;padding:14px 18px;margin:18px 0}
+.callout p:last-child{margin-bottom:0}
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--grid);color:var(--ink3);font-size:13px}
+</style></head><body><main><nav><span class="brand">Born rule tracker</span><a href="index.html">Results</a><a href="contribute.html" class=on>Contribute</a></nav>
+<h1>Contribute runs</h1>
+<p class="lede">Run the same test on your own free IBM Quantum account and send in the results. Each account adds ten minutes of
+processor time every 28 days, which is about four weekly runs.</p>
+<div class="callout"><p><b>Your API key never leaves your computer.</b> You save it locally yourself, and the file you send holds measurement counts, device names and calibration data only.
+Do not send your key or password to anyone, including the person who invited you.</p></div>
+
+<h2>Setup, about ten minutes</h2>
+<ol class="steps">
+<li><b>Get the code.</b> Copy the tracker from <a href="https://github.com/LorcanConlon/born-rule-tracker">https://github.com/LorcanConlon/born-rule-tracker</a> and open a terminal in its folder.<pre><code>git clone https://github.com/LorcanConlon/born-rule-tracker.git
+cd born-rule-tracker</code></pre> You need macOS or Linux with Python 3.10 or newer.</li>
+<li><b>Install.</b> This creates a private Python environment in the folder.
+<pre><code>./setup_env.sh ibm</code></pre></li>
+<li><b>Create a free IBM Quantum account</b> at <a href="https://quantum.cloud.ibm.com">quantum.cloud.ibm.com</a> and create an API key there. The Open Plan is free and needs no payment details.</li>
+<li><b>Save your key on your own machine.</b> The command prompts for the key and hides what you type.
+<pre><code>.venv/bin/python -c "from getpass import getpass; from qiskit_ibm_runtime import QiskitRuntimeService as S; S.save_account(channel='ibm_quantum_platform', token=getpass('IBM Cloud API key: '), set_as_default=True)"</code></pre></li>
+<li><b>Check the plan.</b> This contacts IBM, picks a device and shows what a run would use. It submits nothing.
+<pre><code>.venv/bin/python kappa_tracker.py plan</code></pre></li>
+<li><b>Run it.</b> Either submit one run by hand and collect it a few minutes later:
+<pre><code>.venv/bin/python kappa_tracker.py submit
+.venv/bin/python kappa_tracker.py collect</code></pre>
+or, on a Mac, install the daily check, which submits one run a week and collects it the next day:
+<pre><code>./install_schedule.sh</code></pre></li>
+<li><b>Export and send.</b> Choose the name your runs are shown under.
+<pre><code>.venv/bin/python contribute.py export --name your-name</code></pre>
+This writes <code>kappa_runs_your-name.jsonl</code>. Add the file to the <code>contributions/</code> folder with a pull request at <a href="https://github.com/LorcanConlon/born-rule-tracker">https://github.com/LorcanConlon/born-rule-tracker</a>, or <a href="https://github.com/LorcanConlon/born-rule-tracker/issues/new">open an issue</a> there and attach it. Export again whenever you have new runs: runs already received are skipped.</li>
+</ol>
+
+<h2>What a run costs</h2>
+<p>Each weekly run uses about 85 to 130 seconds of the 600 seconds IBM gives a free account every 28 days. The tracker reads your remaining allowance before every run and never submits more than a quarter of the monthly allowance at once.
+To stop, run <code>./install_schedule.sh remove</code>.</p>
+
+<h2>What is in the file you send</h2>
+<table class="wrap"><thead><tr><th>Included</th><th>Not included</th></tr></thead><tbody>
+<tr><td>Counts of each measurement outcome, per qubit pair and circuit</td><td>Your API key or any token</td></tr>
+<tr><td>Device name, qubits used, IBM's calibration figures at the time</td><td>Your IBM account or instance identifier</td></tr>
+<tr><td>IBM's job identifier, time, and processor seconds used</td><td>Your email address or real name, unless you choose it as your display name</td></tr>
+</tbody></table>
+<p class="note">Your runs and the display name you choose are published on this site and in its public repository.
+Results are recomputed from the raw counts when a file is added, so the numbers on the site always follow from the data.</p>
+
+<h2>Other hardware</h2>
+<p>The same two-qubit test runs on IQM Resonance, and a photonic version runs on Quandela Cloud. Trapped-ion and neutral-atom results would be especially useful,
+because their error sources differ. If you have access to such a machine, the test is seven short circuits: get in touch.</p>
+<footer>Generated 2026-12-28 from the stored raw counts · <a href="https://github.com/LorcanConlon/born-rule-tracker">Code and data</a></footer></main></body></html>

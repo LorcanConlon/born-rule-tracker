@@ -1,0 +1,33 @@
+{
+ "backend": null,
+ "design": "balanced",
+ "interval_days": 7,
+ "allowance_seconds": 600,
+ "window_days": 28,
+ "budget_fraction": 0.95,
+ "spacing": 1,
+ "max_copies": null,
+ "rounds": 3,
+ "rep_delay": null,
+ "twirl": true,
+ "max_execution_time": null,
+ "account_name": null,
+ "instance": null,
+ "plot_effect": [
+  "++",
+  "+-"
+ ],
+ "twirl_randomizations": 32,
+ "zne_factors": null,
+ "zne_mode": "all",
+ "rotate_backends": [
+  "ibm_fez",
+  "ibm_kingston",
+  "ibm_marrakesh"
+ ],
+ "mix_configs": true,
+ "layouts": [
+  "gap",
+  "dense"
+ ]
+}

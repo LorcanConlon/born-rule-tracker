@@ -1,0 +1,12 @@
+{
+ "enabled": true,
+ "platform": "qpu:belenos",
+ "interval_days": 7,
+ "samples_per_circuit": 6000,
+ "shifts": 2,
+ "rounds": 1,
+ "max_shots_per_call": null,
+ "plot_effect": [
+  "d0"
+ ]
+}
