@@ -330,7 +330,9 @@ def contribute_page(cfg: dict) -> str:
                f'<pre><code>git clone {url}.git\ncd {url.rstrip("/").rsplit("/", 1)[-1]}</code></pre>')
         send = (f'Add the file to the <code>contributions/</code> folder with a pull request at <a href="{url}">{url}</a>, '
                 f'or <a href="{url}/issues/new">open an issue</a> there and attach it.')
+        touch = f'<a href="{url}/issues/new">open an issue</a> to discuss it'
     else:
+        touch = "get in touch"
         get = "Get the tracker folder from the person who invited you, and open a terminal in it."
         send = f"Send the file to {html.escape(cfg['contact'])}." if cfg.get("contact") else "Send the file to the person who invited you."
     return page("Contribute runs", "contribute", f"""
@@ -375,7 +377,7 @@ Results are recomputed from the raw counts when a file is added, so the numbers 
 
 <h2>Other hardware</h2>
 <p>The same two-qubit test runs on IQM Resonance, and a photonic version runs on Quandela Cloud. Trapped-ion and neutral-atom results would be especially useful,
-because their error sources differ. If you have access to such a machine, the test is seven short circuits: get in touch.</p>
+because their error sources differ. If you have access to such a machine, the test is seven short circuits: {touch}.</p>
 """, None, cfg)
 
 
